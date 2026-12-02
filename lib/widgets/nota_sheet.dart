@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../core/constants/app_constants.dart';
 import '../core/utils/currency_formatter.dart';
@@ -86,9 +86,7 @@ class NotaSheet extends StatelessWidget {
                         fontStyle: FontStyle.italic, color: _muted, fontSize: 12),
                   ),
                 ],
-                const SizedBox(height: 36),
-                _signatures(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 28),
                 _footer(),
               ],
             ),
@@ -439,54 +437,6 @@ class NotaSheet extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _signatures() {
-    Widget col(String title, String who, {bool bold = false}) => Expanded(
-          child: Column(
-            children: [
-              Text(title,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 12, color: _muted)),
-              const SizedBox(height: 56),
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 14),
-                padding: const EdgeInsets.only(top: 4),
-                decoration: const BoxDecoration(
-                  border: Border(top: BorderSide(color: _ink, width: 1)),
-                ),
-                width: double.infinity,
-                child: Text(
-                  who,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      fontSize: 11,
-                      color: bold ? _ink : _muted,
-                      fontWeight: bold ? FontWeight.w800 : FontWeight.w400),
-                ),
-              ),
-            ],
-          ),
-        );
-
-    final customer = data.customerName.trim().isEmpty
-        ? 'Pelanggan Umum'
-        : data.customerName.trim();
-
-    return Container(
-      padding: const EdgeInsets.only(top: 14),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: _line)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          col('Tanda Terima / Pelanggan', '( $customer )'),
-          col('Bagian Pengiriman / Gudang', '( Petugas Ekspedisi )'),
-          col('Hormat Kami', data.storeName.toUpperCase(), bold: true),
-        ],
-      ),
     );
   }
 
