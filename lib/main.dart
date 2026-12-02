@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 
 import 'core/constants/app_constants.dart';
 import 'screens/nota_form_screen.dart';
+import 'services/app_status_service.dart';
+import 'widgets/app_status_gate.dart';
 
 void main() {
   runApp(const NotaPenjualanApp());
 }
 
 class NotaPenjualanApp extends StatelessWidget {
-  const NotaPenjualanApp({super.key});
+  /// Bisa diganti saat tes agar tidak memanggil jaringan.
+  final AppStatusChecker statusChecker;
+
+  const NotaPenjualanApp({super.key, this.statusChecker = fetchAppStatus});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +33,10 @@ class NotaPenjualanApp extends StatelessWidget {
               const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         ),
       ),
-      home: const NotaFormScreen(),
+      home: AppStatusGate(
+        checker: statusChecker,
+        child: const NotaFormScreen(),
+      ),
     );
   }
 }
