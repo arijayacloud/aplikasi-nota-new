@@ -55,6 +55,16 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+          # Anotasi error terlihat publik tanpa login
+          ERRS=$(sed 's/\x1b\[[0-9;]*m//g' build.log \
+            | grep -nE -B2 -A12 "FAILURE: Build failed|What went wrong|Execution failed|error:|Exception" \
+            | head -n 80)
+          [ -z "$ERRS" ] && ERRS=$(tail -n 40 build.log | sed 's/\x1b\[[0-9;]*m//g')
+          ERRS="${ERRS//'%'/'%25'}"
+          ERRS="${ERRS//$'\r'/}"
+          ERRS="${ERRS//$'\n'/'%0A'}"
+          echo "::error title=Detail error build::${ERRS}"
+
       - name: Rename APK
         run: |
           VERSION="${GITHUB_REF_NAME:-manual}"
